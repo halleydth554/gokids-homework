@@ -1,0 +1,84 @@
+import { useState } from "react";
+import { units } from "./lessons";
+import hw from "./homework";
+import Pic from "./Pic";
+import Review from "./ReviewTab";
+import Exercise from "./Exercise";
+import Recorder from "./Recorder";
+import { api } from "./api";
+
+const say = (t) => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.8; speechSynthesis.speak(u); };
+
+export default function Student() {
+  const [me, setMe] = useState(null);
+  const [name, setName] = useState("");
+  const [cls, setCls] = useState("");
+  const [unit, setUnit] = useState(null);
+  const [tab, setTab] = useState("review");
+  const [lesson, setLesson] = useState(null);
+  const [step, setStep] = useState(0);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const run = async (fn) => {
+    setBusy(true); setMsg("");
+    try { await fn(); } catch (e) { setMsg(e.message); }
+    setBusy(false);
+  };
+  const login = () => run(async () => setMe(await api("/api/students", { json: { name, class_name: cls } })));
+  const submit = async (answers) => {
+    try {
+      await api("/api/progress", { json: { student_id: me.id, lesson: lesson.id, game: `ex${step + 1}`, answers,
+        score: answers.filter((x) => x.ok).length, total: answers.length } });
+      setMsg(""); return true;
+    } catch (e) { setMsg(typeof e.message === "string" ? e.message : "Chưa nộp được, thử lại nhé"); return false; }
+  };
+  const upload = (file) => file && run(async () => {
+    const body = new FormData();
+    body.append("student_id", me.id); body.append("lesson", lesson.id); body.append("file", file, "video");
+    setMsg("Đang gửi video, đợi một chút nhé…");
+    await api("/api/videos", { method: "POST", body });
+    setMsg("Đã gửi video cho cô!");
+  });
+
+  if (!me) return (
+    <div className="hero">
+      <h1>Hello, little explorer!</h1>
+      <input aria-label="Tên" placeholder="Tên (Huong)" value={name} onChange={(e) => setName(e.target.value)} />
+      <input aria-label="Lớp" placeholder="Lớp (G1 01)" value={cls} onChange={(e) => setCls(e.target.value)} />
+      <button className="main" disabled={busy || !name.trim() || !cls.trim()} onClick={login}>Lưu thông tin</button>
+      <p role="status">{msg}</p>
+    </div>
+  );
+  return (<>
+    <p>{me.name} - {me.class_name}</p>
+    <p role="status">{msg}</p>
+    {unit && <button onClick={() => { setMsg(""); if (lesson) setLesson(null); else setUnit(null); }}>⬅ Quay lại</button>}
+    {!unit ? (<><h1>Con muốn học Unit nào?</h1><div className="grid">{units.map((u) => (
+      <button className="card" key={u.n} disabled={(u.n - 1) * 5 >= me.unlocked} onClick={() => setUnit(u)}><Pic name={u.lessons[0].words[0].word} />Unit {u.n}<small>{u.title}{(u.n - 1) * 5 >= me.unlocked && " (chưa mở)"}</small></button>))}</div></>
+    ) : !lesson ? (<div className="path">{unit.lessons.map((l, k) => (
+      <button key={l.id} disabled={(unit.n - 1) * 5 + k >= me.unlocked} onClick={() => { setLesson(l); setTab("review"); setStep(0); }}>Lesson {k + 1}: {l.title}{(unit.n - 1) * 5 + k >= me.unlocked && " (chưa mở)"}</button>))}</div>
+    ) : (
+      <div className="panel">
+        <h2>{lesson.title}</h2>
+        <button className={tab === "review" ? "main" : ""} onClick={() => setTab("review")}>Ôn bài</button>
+        <button className={tab === "home" ? "main" : ""} onClick={() => setTab("home")}>Homework</button>
+        {tab === "review" ? (
+          <Review id={lesson.id} say={say} />
+        ) : (<>
+          <div className="steps">
+            {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}
+            <button className={step === hw[lesson.id].length ? "main" : ""} onClick={() => setStep(hw[lesson.id].length)}>Speaking</button>
+          </div>
+          {hw[lesson.id].map((x, k) => (<div key={lesson.id + k} hidden={step !== k}>
+            <h3>Exercise {k + 1}. {x.title}</h3><Exercise ex={x} onSubmit={submit} />
+          </div>))}
+          {step === hw[lesson.id].length && (<>
+            <h3>Quay video: đọc to các câu này, cố gắng không nhìn</h3>
+            {lesson.sentences.slice(0, 4).map((t) => <p key={t}>{t}</p>)}
+            <Recorder key={lesson.id} busy={busy} onSend={upload} />
+          </>)}
+        </>)}
+      </div>
+    )}
+  </>);
+}

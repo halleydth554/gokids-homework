@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.json.key
+service-account.json
+client_secret.json
+__pycache__/
+.venv/

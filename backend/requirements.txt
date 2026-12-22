@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+google-cloud-firestore
+google-api-python-client
+google-auth-oauthlib
