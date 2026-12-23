@@ -98,3 +98,25 @@ for (const u of units) {
   data[`g1u${u.n}l5`] = { v: [...new Map(four.flatMap((x) => x.v).map((w) => [w[0], w])).values()], g: four.flatMap((x) => x.g), p: four.map((x) => x.p).join(";") };
 }
 export default data;
+
+// Từ vựng riêng của bài Review và phần bổ sung theo docs
+const rows = (t) => t.trim().split("\n").map((x) => x.split("|"));
+data.g1u1l5.v = [...rows(`
+hurt|hɜːt|bị đau; làm đau|My arm hurts.|Tay tôi bị đau.
+hug|hʌɡ|ôm|I hug my friend.|Tôi ôm bạn.
+sorry|ˈsɒr.i|xin lỗi|I am sorry.|Tôi xin lỗi.`), ...data.g1u1l5.v];
+data.g1u2l5.v = [...rows(`
+hurt|hɜːt|bị đau; làm đau|My arm hurts.|Tay tôi bị đau.
+hear the birds|hɪər ðə bɜːdz|nghe tiếng chim|I hear the birds.|Tôi nghe tiếng chim.
+smell|smel|ngửi|I smell with my nose.|Tôi ngửi bằng mũi.
+flower|ˈflaʊ.ər|bông hoa|It is a flower.|Đó là bông hoa.
+taste ice cream|teɪst aɪs kriːm|nếm kem|I taste ice cream.|Tôi nếm kem.
+clap to music|klæp tə ˈmjuː.zɪk|vỗ tay theo nhạc|I clap to music.|Tôi vỗ tay theo nhạc.
+toe / toes|təʊz|ngón chân|I have ten toes.|Tôi có mười ngón chân.
+wiggle|ˈwɪɡ.əl|ngó ngoáy|I wiggle my toes.|Tôi ngó ngoáy ngón chân.
+finger / fingers|ˈfɪŋ.ɡər|ngón tay|I have ten fingers.|Tôi có mười ngón tay.`), ...data.g1u2l5.v];
+data.g1u2l4.v.push(...rows(`
+he|hiː|anh ấy|He can jump.|Anh ấy có thể nhảy.
+can|kæn|có thể|I can run.|Tôi có thể chạy.
+see|siː|nhìn thấy|I can see.|Tôi có thể nhìn thấy.`));
+data.g1u2l4.g.push(["Verb (động từ)", "Các động từ đi sau I can.", "I can wash my hair.|I can wash my body.|I can walk. (đi bộ)|I can go on foot.|I can wash my face."]);

@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { units } from "./lessons";
 import { Q } from "./Pic";
 import hw from "./homework";
+import speaking from "./speakingData";
 import { api } from "./api";
 
-const count = (s, id) => Object.keys(s.progress?.[id] || {}).filter((k) => k.startsWith("ex")).length + (s.videos?.[id] ? 1 : 0);
-const total = (id) => hw[id].length + 1;
+const count = (s, id) => Object.keys(s.progress?.[id] || {}).filter((k) => k.startsWith("ex")).length + (speaking[id] && s.videos?.[id] ? 1 : 0);
+const total = (id) => hw[id].length + (speaking[id] ? 1 : 0);
 const cell = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
 
 function Detail({ first, lessons, headers, onBack }) {

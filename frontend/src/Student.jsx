@@ -4,7 +4,9 @@ import hw from "./homework";
 import Pic from "./Pic";
 import Review from "./ReviewTab";
 import Exercise from "./Exercise";
-import Recorder from "./Recorder";
+import Poster from "./Poster";
+import Speaking from "./SpeakingTab";
+import speaking from "./speakingData";
 import { api } from "./api";
 
 const say = (t) => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.8; speechSynthesis.speak(u); };
@@ -55,7 +57,7 @@ export default function Student() {
     {unit && <button onClick={() => { setMsg(""); if (lesson) setLesson(null); else setUnit(null); }}>⬅ Quay lại</button>}
     {!unit ? (<><h1>Con muốn học Unit nào?</h1><div className="grid">{units.map((u) => (
       <button className="card" key={u.n} disabled={(u.n - 1) * 5 >= me.unlocked} onClick={() => setUnit(u)}><Pic name={u.lessons[0].words[0].word} />Unit {u.n}<small>{u.title}{(u.n - 1) * 5 >= me.unlocked && " (chưa mở)"}</small></button>))}</div></>
-    ) : !lesson ? (<div className="path">{unit.lessons.map((l, k) => (
+    ) : !lesson ? (<div className="path"><Poster id={`g1u${unit.n}`} label="Xem poster tổng của Unit" />{unit.lessons.map((l, k) => (
       <button key={l.id} disabled={(unit.n - 1) * 5 + k >= me.unlocked} onClick={() => { setLesson(l); setTab("review"); setStep(0); }}>Lesson {k + 1}: {l.title}{(unit.n - 1) * 5 + k >= me.unlocked && " (chưa mở)"}</button>))}</div>
     ) : (
       <div className="panel">
@@ -67,16 +69,12 @@ export default function Student() {
         ) : (<>
           <div className="steps">
             {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}
-            <button className={step === hw[lesson.id].length ? "main" : ""} onClick={() => setStep(hw[lesson.id].length)}>Speaking</button>
+            {speaking[lesson.id] && <button className={step === hw[lesson.id].length ? "main" : ""} onClick={() => setStep(hw[lesson.id].length)}>Speaking</button>}
           </div>
           {hw[lesson.id].map((x, k) => (<div key={lesson.id + k} hidden={step !== k}>
             <h3>Exercise {k + 1}. {x.title}</h3><Exercise ex={x} onSubmit={submit} />
           </div>))}
-          {step === hw[lesson.id].length && (<>
-            <h3>Quay video: đọc to các câu này, cố gắng không nhìn</h3>
-            {lesson.sentences.slice(0, 4).map((t) => <p key={t}>{t}</p>)}
-            <Recorder key={lesson.id} busy={busy} onSend={upload} />
-          </>)}
+          {step === hw[lesson.id].length && speaking[lesson.id] && <Speaking key={lesson.id} id={lesson.id} data={speaking[lesson.id]} busy={busy} onSend={upload} />}
         </>)}
       </div>
     )}

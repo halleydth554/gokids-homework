@@ -1,9 +1,11 @@
 import data from "./reviewData";
 import Pic from "./Pic";
+import Poster from "./Poster";
 
 export default function Review({ id, say }) {
   const r = data[id];
   return (<div className="sheet">
+    <Poster id={id} label="Xem poster bài học" />
     <h3>Vocabulary (chạm để nghe)</h3>
     {r.v.map(([w, ipa, vi, ex, tr]) => (
       <button className="word" key={w} onClick={() => say(ex ? `${w}. ${ex}` : w)}>
