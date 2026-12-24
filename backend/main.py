@@ -1,4 +1,4 @@
-import hashlib, os, re, secrets
+import hashlib, logging, os, re, secrets
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
@@ -89,7 +89,10 @@ def save_student(s: Student):
 def save_progress(r: Result):
     check_open(r.student_id, r.lesson)
     data = {"answers": [a.model_dump() for a in r.answers], "score": r.score, "total": r.total, "at": now()}
-    student_ref(r.student_id).set({"progress": {r.lesson: {r.game: data}}}, merge=True)
+    update = {"progress": {r.lesson: {r.game: data}}}
+    if r.game == "ex9":  # bài Test: giữ lại mọi lần làm
+        update["test_history"] = firestore.ArrayUnion([data])
+    student_ref(r.student_id).set(update, merge=True)
     return {"ok": True}
 
 @app.post("/api/videos")
@@ -106,12 +109,21 @@ def upload_video(student_id: str = Form(pattern=r"^[a-f0-9]{40}$"),
                         client_id=os.environ["GOOGLE_CLIENT_ID"],
                         client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
                         token_uri="https://oauth2.googleapis.com/token")
-    saved = build("drive", "v3", credentials=creds).files().create(
+    drive = build("drive", "v3", credentials=creds)
+    old = s.get("videos", {}).get(lesson, {}).get("link", "")
+    saved = drive.files().create(
         body={"name": f"{s['class_name']} - {s['name']} - {lesson}",
               "parents": [os.environ["DRIVE_FOLDER_ID"]]},
         media_body=MediaIoBaseUpload(file.file, mimetype=file.content_type, resumable=True),
         fields="id,webViewLink").execute()
     ref.set({"videos": {lesson: {"link": saved["webViewLink"], "at": now()}}}, merge=True)
+    # Chỉ xóa video cũ sau khi video mới đã lưu xong (chuyển vào thùng rác Drive)
+    old_id = re.search(r"/d/([\w-]+)", old)
+    if old_id:
+        try:
+            drive.files().update(fileId=old_id[1], body={"trashed": True}).execute()
+        except Exception:
+            logging.exception("Không xóa được video cũ %s", old_id[1])
     return {"ok": True}
 
 @app.get("/api/teacher/students")

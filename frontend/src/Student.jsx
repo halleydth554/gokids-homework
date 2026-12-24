@@ -7,6 +7,8 @@ import Exercise from "./Exercise";
 import Poster from "./Poster";
 import Speaking from "./SpeakingTab";
 import speaking from "./speakingData";
+import Test from "./TestTab";
+import tests from "./testData";
 import { api } from "./api";
 
 const say = (t) => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.8; speechSynthesis.speak(u); };
@@ -70,11 +72,13 @@ export default function Student() {
           <div className="steps">
             {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}
             {speaking[lesson.id] && <button className={step === hw[lesson.id].length ? "main" : ""} onClick={() => setStep(hw[lesson.id].length)}>Speaking</button>}
+            {tests.filter((t) => t.lesson === lesson.id).map((t) => <button key={t.id} className={step === t.id ? "main" : ""} onClick={() => setStep(t.id)}>{t.title}</button>)}
           </div>
           {hw[lesson.id].map((x, k) => (<div key={lesson.id + k} hidden={step !== k}>
             <h3>Exercise {k + 1}. {x.title}</h3><Exercise ex={x} onSubmit={submit} />
           </div>))}
           {step === hw[lesson.id].length && speaking[lesson.id] && <Speaking key={lesson.id} id={lesson.id} data={speaking[lesson.id]} busy={busy} onSend={upload} />}
+          {tests.filter((t) => t.lesson === lesson.id).map((t) => <div key={t.id} hidden={step !== t.id}><Test me={me} test={t} setMsg={setMsg} /></div>)}
         </>)}
       </div>
     )}

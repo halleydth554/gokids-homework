@@ -24,3 +24,4 @@ iframe{width:100%;max-width:480px;aspect-ratio:4/3;border:0}
 .say{display:block;margin:6px auto;box-shadow:none}
 .poster{text-align:center;margin:10px 0}.poster summary{font-weight:800;cursor:pointer;padding:10px}.poster img{width:100%;max-width:600px;border-radius:16px}
 .path button:last-of-type{background:#ffd43b}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.strip figure{margin:0;font-weight:800}
