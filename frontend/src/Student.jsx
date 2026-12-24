@@ -28,7 +28,11 @@ export default function Student() {
     try { await fn(); } catch (e) { setMsg(e.message); }
     setBusy(false);
   };
-  const login = () => run(async () => setMe(await api("/api/students", { json: { name, class_name: cls } })));
+  const login = () => run(async () => setMe(await api("/api/students", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Teacher-Key": sessionStorage.getItem("teacherKey") || "" },
+    body: JSON.stringify({ name, class_name: cls }),
+  })));
   const submit = async (answers) => {
     try {
       await api("/api/progress", { json: { student_id: me.id, lesson: lesson.id, game: `ex${step + 1}`, answers,
@@ -57,10 +61,10 @@ export default function Student() {
     <p>{me.name} - {me.class_name}</p>
     <p role="status">{msg}</p>
     {unit && <button onClick={() => { setMsg(""); if (lesson) setLesson(null); else setUnit(null); }}>⬅ Quay lại</button>}
-    {!unit ? (<><h1>Con muốn học Unit nào?</h1><div className="grid">{units.map((u) => (
-      <button className="card" key={u.n} disabled={(u.n - 1) * 5 >= me.unlocked} onClick={() => setUnit(u)}><Pic name={u.lessons[0].words[0].word} />Unit {u.n}<small>{u.title}{(u.n - 1) * 5 >= me.unlocked && " (chưa mở)"}</small></button>))}</div></>
-    ) : !lesson ? (<div className="path"><Poster id={`g1u${unit.n}`} label="Xem poster tổng của Unit" />{unit.lessons.map((l, k) => (
-      <button key={l.id} disabled={(unit.n - 1) * 5 + k >= me.unlocked} onClick={() => { setLesson(l); setTab("review"); setStep(0); }}>Lesson {k + 1}: {l.title}{(unit.n - 1) * 5 + k >= me.unlocked && " (chưa mở)"}</button>))}</div>
+    {!unit ? (<><h1>Con muốn học Unit nào?</h1><div className="grid">{units.filter((u) => (u.n - 1) * 5 < me.unlocked).map((u) => (
+      <button className="card" key={u.n} onClick={() => setUnit(u)}><Pic name={u.lessons[0].words[0].word} />Unit {u.n}<small>{u.title}</small></button>))}</div></>
+    ) : !lesson ? (<div className="path"><Poster id={`g1u${unit.n}`} label="Xem poster tổng của Unit" />{unit.lessons.slice(0, Math.max(0, me.unlocked - (unit.n - 1) * 5)).map((l, k) => (
+      <button key={l.id} onClick={() => { setLesson(l); setTab("review"); setStep(0); }}>Lesson {k + 1}: {l.title}</button>))}</div>
     ) : (
       <div className="panel">
         <h2>{lesson.title}</h2>

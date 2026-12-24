@@ -79,8 +79,13 @@ def get_unlock(class_name: str, x_teacher_key: str = Header("")):
     return {"unlocked": opened(norm_class(class_name))}
 
 @app.post("/api/students")
-def save_student(s: Student):
+def save_student(s: Student, x_teacher_key: str = Header("")):
     name, cls = " ".join(s.name.split()), " ".join(s.class_name.split()).upper()
+    # Chỉ cho vào lớp giáo viên đã thêm (lưu ở trang Teacher dashboard).
+    # Riêng giáo viên (gửi đúng mật khẩu) thì vào lớp nào cũng được.
+    is_teacher = secrets.compare_digest(x_teacher_key.encode(), os.environ["TEACHER_KEY"].encode())
+    if not is_teacher and not db.collection("classes").document(cls).get().exists:
+        raise HTTPException(403, "Không có lớp này, con kiểm tra lại tên lớp nhé")
     sid = hashlib.sha1(f"{name.lower()}|{cls}".encode()).hexdigest()
     db.collection("students").document(sid).set({"name": name, "class_name": cls}, merge=True)
     return {"id": sid, "name": name, "class_name": cls, "unlocked": opened(cls)}

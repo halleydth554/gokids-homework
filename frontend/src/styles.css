@@ -4,7 +4,7 @@ main{max-width:1200px;margin:auto;padding:16px}nav{display:flex;justify-content:
 input,select,button{font:inherit;padding:10px 18px;margin:6px;border-radius:18px;border:3px solid #17355e;background:#fff;color:#17355e}
 button{font-weight:800;cursor:pointer;box-shadow:0 5px 0 #17355e}button:active{transform:translateY(4px);box-shadow:0 1px 0 #17355e}
 button.main{background:#ffd43b}button:disabled{opacity:.45}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:16px 0}
 .card{display:flex;flex-direction:column;align-items:center;background:#fff;border:3px solid #17355e;border-radius:24px;padding:18px;margin:0}
 .card span,.card b,.big{font-size:52px}
 .path{display:flex;flex-direction:column}.path button{background:#b9f0a8;padding:18px}

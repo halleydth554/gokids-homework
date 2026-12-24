@@ -65,7 +65,8 @@ function Unlock({ classes, headers }) {
     setMsg(`Đã lưu cho lớp ${cls}. Học sinh tải lại trang để thấy.`);
   });
   return (<div className="panel">
-    <h3>Mở bài cho từng lớp</h3>
+    <h3>Thêm lớp và mở bài</h3>
+    <p>Học sinh chỉ vào được lớp đã bấm Lưu ở đây.</p>
     <input list="classes" aria-label="Tên lớp" placeholder="Lớp (G2 04)" value={cls} onChange={(e) => choose(e.target.value)} />
     <datalist id="classes">{classes.map((c) => <option key={c} value={c} />)}</datalist>
     <select aria-label="Mở tới bài" value={open} onChange={(e) => setOpen(+e.target.value)}>
@@ -88,7 +89,10 @@ export default function Teacher() {
   const headers = { "X-Teacher-Key": key };
   const lessons = units[u].lessons;
   const load = async () => {
-    try { setList(await api("/api/teacher/students", { headers })); setErr(""); }
+    try {
+      setList(await api("/api/teacher/students", { headers })); setErr("");
+      sessionStorage.setItem("teacherKey", key); // để giáo viên vào thử được mọi lớp
+    }
     catch (e) { setErr(e.message); }
   };
   if (!list) return (<div className="hero">
