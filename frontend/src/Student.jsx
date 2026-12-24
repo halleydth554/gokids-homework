@@ -10,8 +10,8 @@ import speaking from "./speakingData";
 import Test from "./TestTab";
 import tests from "./testData";
 import { api } from "./api";
+import { speak } from "./speak";
 
-const say = (t) => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.8; speechSynthesis.speak(u); };
 
 export default function Student() {
   const [me, setMe] = useState(null);
@@ -67,7 +67,7 @@ export default function Student() {
         <button className={tab === "review" ? "main" : ""} onClick={() => setTab("review")}>Ôn bài</button>
         <button className={tab === "home" ? "main" : ""} onClick={() => setTab("home")}>Homework</button>
         {tab === "review" ? (
-          <Review id={lesson.id} say={say} />
+          <Review id={lesson.id} say={speak} />
         ) : (<>
           <div className="steps">
             {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}

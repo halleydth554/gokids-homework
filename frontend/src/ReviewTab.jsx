@@ -7,11 +7,11 @@ export default function Review({ id, say }) {
   return (<div className="sheet">
     <Poster id={id} label="Xem poster bài học" />
     <h3>Vocabulary (chạm để nghe)</h3>
-    {r.v.map(([w, ipa, vi, ex, tr]) => (
+    <div className="vocab">{r.v.map(([w, ipa, vi, ex, tr]) => (
       <button className="word" key={w} onClick={() => say(ex ? `${w}. ${ex}` : w)}>
         <Pic name={w} />
         <span><b>{w}</b> {ipa && `/${ipa}/`}<br />{vi}{ex && <><br /><em>{ex}</em> ({tr})</>}</span>
-      </button>))}
+      </button>))}</div>
     <h3>Grammar point</h3>
     {r.g.map(([pattern, explain, examples], i) => (
       <div className="passage" key={i}>

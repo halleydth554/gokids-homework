@@ -1,5 +1,5 @@
 body{margin:0;background:#cdeeff;color:#17355e;font:500 18px 'Baloo 2',sans-serif}
-main{max-width:900px;margin:auto;padding:16px}nav{display:flex;justify-content:space-between}a{color:#17355e}
+main{max-width:1200px;margin:auto;padding:16px}nav{display:flex;justify-content:space-between}a{color:#17355e}
 .hero,.panel{background:#fff;border:3px solid #17355e;border-radius:28px;padding:24px;text-align:center}
 input,select,button{font:inherit;padding:10px 18px;margin:6px;border-radius:18px;border:3px solid #17355e;background:#fff;color:#17355e}
 button{font-weight:800;cursor:pointer;box-shadow:0 5px 0 #17355e}button:active{transform:translateY(4px);box-shadow:0 1px 0 #17355e}
@@ -13,7 +13,7 @@ video{width:100%;max-width:420px;border-radius:20px}
 .scroll{overflow-x:auto;background:#fff;border-radius:18px}table{border-collapse:collapse;width:100%}
 th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;min-width:120px}
 thead th:first-child,tbody th{position:sticky;left:0;background:#fff}progress{display:block;width:100%}
-.sheet{text-align:left;max-width:640px;margin:auto}.sheet li{background:#f4f9ff;border-radius:16px;padding:12px;margin:10px 0}
+.sheet{text-align:left;max-width:1000px;margin:auto}.sheet li{background:#f4f9ff;border-radius:16px;padding:12px;margin:10px 0}
 .box{border:3px dashed #17355e;border-radius:16px;padding:10px;text-align:center;font-weight:800}
 .passage{background:#fff7d6;border-radius:16px;padding:16px;line-height:1.8}
 .line{border-bottom:3px solid #17355e;min-height:30px}.sheet li.right,li.right{background:#dcf7d3}.sheet li.wrong,li.wrong{background:#ffe0e0}
@@ -25,3 +25,10 @@ iframe{width:100%;max-width:480px;aspect-ratio:4/3;border:0}
 .poster{text-align:center;margin:10px 0}.poster summary{font-weight:800;cursor:pointer;padding:10px}.poster img{width:100%;max-width:600px;border-radius:16px}
 .path button:last-of-type{background:#ffd43b}
 .strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.strip figure{margin:0;font-weight:800}
+
+/* Từ vựng: lưới thẻ cân đối, ảnh to ở trên, chữ ở dưới */
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.word{flex-direction:column;justify-content:flex-start;margin:0;padding:20px;text-align:center}
+.word img,.word svg{width:220px;height:220px;max-width:100%}
+/* Đầu trang: nút Quay lại không dính vào khung */
+main>button{margin:0 0 20px}

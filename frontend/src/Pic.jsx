@@ -1,3 +1,4 @@
+import { speak } from "./speak";
 const N = "#17355e", SKIN = "#ffd3ac", HAIR = "#6b3f2a", RED = "#ff6b6b", YEL = "#ffd43b", BLUE = "#4dabf7", GRN = "#69db7c", PINK = "#ff9ec4", W = "#fff";
 const c = (x, y, r, f = "none") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
 const p = (d, f = "none") => `<path d="${d}" fill="${f}"/>`;
@@ -94,6 +95,7 @@ const own = Object.fromEntries(Object.entries(files).map(([k, v]) => [k.split("/
 export const has = (name) => Boolean(own[name] || ART[name]);
 
 export default function Pic({ name, size = 72 }) {
+  name = name.split(" / ")[0]; // "toe / toes" dùng ảnh toe.png
   if (own[name]) return <img src={own[name]} alt="hình minh họa" width={size} height={size} style={{ objectFit: "contain" }} />;
   if (!ART[name]) return null;
   return <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="hình minh họa" fill="none" stroke={N}
@@ -104,5 +106,5 @@ export function Q({ text }) {
   const m = text.match(/^\[(.+?)\]\s*(.*)$/);
   if (!m) return <div>{text}</div>;
   if (!m[1].startsWith("say:")) return <div><Pic name={m[1]} size={96} /> {m[2]}</div>;
-  return <div><button onClick={() => { const u = new SpeechSynthesisUtterance(m[1].slice(4)); u.lang = "en-US"; speechSynthesis.speak(u); }}>Nghe</button> {m[2]}</div>;
+  return <div><button onClick={() => speak(m[1].slice(4), 1)}>Nghe</button> {m[2]}</div>;
 }
