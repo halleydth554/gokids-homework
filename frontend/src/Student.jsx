@@ -9,6 +9,8 @@ import Speaking from "./SpeakingTab";
 import speaking from "./speakingData";
 import Test from "./TestTab";
 import Game from "./GameTab";
+import QuestGame from "./QuestGame";
+import gameData from "./gameData";
 import tests from "./testData";
 import { api } from "./api";
 import { speak } from "./speak";
@@ -75,7 +77,7 @@ export default function Student() {
         {tab === "review" ? (
           <Review id={lesson.id} say={speak} />
         ) : tab === "game" ? (
-          <Game key={lesson.id} words={lesson.words} />
+          gameData[lesson.id] ? <QuestGame key={lesson.id} lesson={lesson} /> : <Game key={lesson.id} words={lesson.words} />
         ) : (<>
           <div className="steps">
             {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}

@@ -33,3 +33,5 @@ iframe{width:100%;max-width:480px;aspect-ratio:4/3;border:0}
 /* Đầu trang: nút Quay lại không dính vào khung */
 main>button{margin:0 0 20px}
 .memory{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.memory button{min-height:120px;margin:0;padding:6px;font-size:22px}.memory button.found{background:#dcf7d3}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.choices button{min-height:70px;margin:0}
+.reward{font-size:26px;word-break:break-all}

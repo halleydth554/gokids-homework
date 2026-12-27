@@ -1,0 +1,20 @@
+// Nội dung game Unit 1–3. Muốn đổi bài: chỉ cần sửa file này.
+// g(tên game, phần thưởng, lời dẫn, ["câu hỏi|đáp án đúng|sai|sai...|từ có hình"], ["câu để ghép"])
+const g = (name, icon, story, qs, build, extra = "") => ({ name, icon, story, qs, build, extra });
+export default {
+  g1u1l1: g("Bắt mặt cười", "😊", "Gom thật nhiều mặt cười nhé!", ["How are you?|I'm good.|Goodbye!|happy|hello", "What is your name?|My name is Anna.|I am happy.|hello"], ["I am happy", "I clap my hands"]),
+  g1u1l2: g("Nhảy bật cao", "🎈", "Trả lời đúng để bóng bay lên!", ["How do you feel?|I feel excited.|I feel sad.|excited", "How do you feel?|I feel sad.|I feel happy.|sad", "B is for…|ball|cat|duck"], ["I can jump up high", "I feel excited"]),
+  g1u1l3: g("Khóc hay giậm chân?", "🐱", "Giúp mèo con hiểu cảm xúc của bạn.", ["What do you do when you are sad?|I cry.|I go to sleep.|cry", "What do you do when you are angry?|I stomp my feet.|I smile.|angry"], ["I cry when I am sad", "I stomp my feet when I am angry"]),
+  g1u1l4: g("Ru bạn đi ngủ", "⭐", "Thắp sao cho bạn nhỏ ngủ ngon.", ["What do you do when you are tired?|I go to sleep.|I jump up high.|tired", "What do you do when you are happy?|I smile.|I cry.|happy"], ["I feel tired", "I go to sleep"]),
+  g1u1l5: g("Giúp Lucy vui lại", "💛", "Lucy bị đau. Vượt 5 chặng để Lucy cười nhé!", ["Lucy is hurt. How does she feel?|She feels sad.|She feels excited.|sad", "What do you say to Lucy?|I am sorry.|Goodbye."], ["I am sorry", "I hug my friend"], "hurt|bị đau;hug|ôm;sorry|xin lỗi"),
+  g1u2l1: g("Lắp robot", "🤖", "Mỗi câu đúng là thêm một mảnh robot.", ["What's this?|It's a head.|It's hair.|head", "What's this?|It's hair.|It's a body.|hair"], ["This is my body", "I can wash my hair"]),
+  g1u2l2: g("Vẽ khuôn mặt", "🎨", "Trả lời đúng để tô màu khuôn mặt.", ["What are these?|They are eyes.|It's a nose.|eyes", "What's this?|It's a nose.|They are eyes.|nose", "The elephant is…|big|small"], ["I have two eyes", "I have a mouth"]),
+  g1u2l3: g("Một hay hai?", "🐐", "Cho dê con ăn cỏ bằng câu đúng.", ["Two 🦶🦶|feet|foot|foots", "I have two…|ears|ear|ears", "What are these?|They're arms.|It's an arm.|arms", "It's ___ ear.|an|a"], ["These are my ears", "I have two arms"]),
+  g1u2l4: g("Simon says", "🏅", "Làm động tác theo rồi chọn đáp án!", ["Simon says: Run!|run|jump|run", "Simon says: Jump!|jump|run|jump", "I have ___ hair. (dài)|long|short hair|legs"], ["I can run", "I can jump"]),
+  g1u2l5: g("Chữa bệnh cho quái vật", "💊", "Quái vật bị đau! Qua 5 chặng để chữa nhé.", ["I smell with my…|nose|ears|feet|nose", "I hear the birds with my…|ears|mouth|eyes|ears", "I have ten…|fingers|head|mouth"], ["I wiggle my toes", "I clap to music"], "hurt|bị đau;smell|ngửi;flower|bông hoa;toes|ngón chân;fingers|ngón tay;wiggle|ngó ngoáy;taste ice cream|nếm kem;clap to music|vỗ tay theo nhạc;hear the birds|nghe tiếng chim"),
+  g1u3l1: g("Ai đây?", "🏠", "Đưa cả nhà về ngôi nhà ấm áp.", ["Who's this?|This is my mother.|This is my father.|mother", "Who's this?|This is my father.|This is my mother.|father"], ["This is my family", "They are my parents"]),
+  g1u3l2: g("Album ông bà", "📸", "Dán ảnh vào album gia đình.", ["Who's this?|This is my grandmother.|This is my grandfather.|grandmother", "Who's this?|This is my grandfather.|This is my grandmother.|grandfather", "She is…|old|young|old"], ["This is my grandfather", "He is young"]),
+  g1u3l3: g("Tìm em bé", "🧸", "Nhặt đồ chơi để tìm em bé đang trốn.", ["Who's this?|She is my sister.|He is my brother.|sister", "Who's this?|He is my brother.|She is my sister.|brother"], ["This is a baby", "I like to play with toys"]),
+  g1u3l4: g("Cao hay thấp?", "📏", "Xây tháp thật cao nào!", ["He is…|tall|short|a tall boy", "She is…|short|tall|a short girl"], ["He is a tall boy", "She is a short girl"], "boy|cậu bé;girl|cô bé;a tall boy|một cậu bé cao;a short girl|một cô bé thấp"),
+  g1u3l5: g("Dựng cây gia đình", "🌳", "Qua 5 chặng để cây gia đình lớn lên.", ["My mother and father are my…|parents|sister|baby", "My grandmother is…|old|young|old"], ["I love my family"]),
+};
