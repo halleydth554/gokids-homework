@@ -8,6 +8,7 @@ import Poster from "./Poster";
 import Speaking from "./SpeakingTab";
 import speaking from "./speakingData";
 import Test from "./TestTab";
+import Game from "./GameTab";
 import tests from "./testData";
 import { api } from "./api";
 import { speak } from "./speak";
@@ -70,8 +71,11 @@ export default function Student() {
         <h2>{lesson.title}</h2>
         <button className={tab === "review" ? "main" : ""} onClick={() => setTab("review")}>Ôn bài</button>
         <button className={tab === "home" ? "main" : ""} onClick={() => setTab("home")}>Homework</button>
+        <button className={tab === "game" ? "main" : ""} onClick={() => setTab("game")}>Game</button>
         {tab === "review" ? (
           <Review id={lesson.id} say={speak} />
+        ) : tab === "game" ? (
+          <Game key={lesson.id} words={lesson.words} />
         ) : (<>
           <div className="steps">
             {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}
