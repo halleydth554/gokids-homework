@@ -11,10 +11,18 @@ import Test from "./TestTab";
 import Game from "./GameTab";
 import QuestGame from "./QuestGame";
 import gameData from "./gameData";
+import games from "./games";
 import tests from "./testData";
 import { api } from "./api";
 import { speak } from "./speak";
 
+
+// Bài nào có game riêng thì dùng, chưa có thì dùng game cũ
+function GameView({ lesson }) {
+  const Own = games[lesson.id];
+  if (Own) return <Own />;
+  return gameData[lesson.id] ? <QuestGame lesson={lesson} /> : <Game words={lesson.words} />;
+}
 
 export default function Student() {
   const [me, setMe] = useState(null);
@@ -77,7 +85,7 @@ export default function Student() {
         {tab === "review" ? (
           <Review id={lesson.id} say={speak} />
         ) : tab === "game" ? (
-          gameData[lesson.id] ? <QuestGame key={lesson.id} lesson={lesson} /> : <Game key={lesson.id} words={lesson.words} />
+          <GameView key={lesson.id} lesson={lesson} />
         ) : (<>
           <div className="steps">
             {hw[lesson.id].map((x, k) => <button key={k} className={step === k ? "main" : ""} onClick={() => setStep(k)}>Exercise {k + 1}</button>)}
