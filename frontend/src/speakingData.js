@@ -70,5 +70,19 @@ speaking.g1u1l3.pics = "happy,sad,cry,angry".split(",");
 speaking.g1u1l4.pics = "happy,excited,sad,angry,tired".split(",");
 speaking.g1u1l5.pics = "happy,clap hands,excited,jump up high,sad,cry,angry,stomp feet,tired,go to sleep".split(",");
 speaking.g1u2l2.pics = "face,eyes,nose,mouth,hair".split(",");
-speaking.g1u2l4.pics = "legs,run,jump,long,short".split(",");
+speaking.g1u2l4.pics = "legs,run,jump,long,short hair".split(",");
+// Unit 3 – Lesson 1: bài nói dài hơn
+speaking.g1u3l1 = S("My Family – Video", "Quay một video ngắn giới thiệu bản thân và gia đình, đọc theo bài mẫu bên dưới. Cố gắng không nhìn tài liệu.", `
+Hello, everyone!
+My name is ______.
+I am ______ years old.
+I feel happy today.
+I smile when I am happy.
+This is my family.
+This is my father.
+This is my mother.
+They are my parents.
+I love my family.
+Thank you. Goodbye!`);
+speaking.g1u3l1.pics = "happy,smile,family,father,mother,parents".split(",");
 export default speaking;
