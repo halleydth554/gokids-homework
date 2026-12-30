@@ -10,6 +10,16 @@ I am happy today!
 I smile and clap my hands.
 Nice to meet you!
 Goodbye!`),
+g1u1l2: S("Excited or Sad? – Video", "Quay một video ngắn 30–60 giây. Nói các câu bên dưới, làm mặt hào hứng, mặt buồn và nhảy bật cao. Cố gắng không nhìn tài liệu.", `
+Hello, everyone!
+My name is ______.
+I have many feelings.
+I feel excited.
+I can jump up high.
+I feel sad.
+I have a ball.
+B is for Ball and Balloon.
+Goodbye!`),
 g1u1l3: S("Listen and speak – My feelings video", "Quay một video ngắn trả lời các câu hỏi bên dưới. Học sinh tự đọc câu hỏi và trả lời.", `
 What is your name?
 My name is __________.
@@ -66,6 +76,7 @@ I have ten toes. I can wiggle them.`),
 for (const u of units.slice(2)) for (const l of u.lessons) speaking[l.id] = S("Speaking", "Đọc to các câu này, cố gắng không nhìn:", l.sentences.slice(0, 4).join("\n"));
 // Tranh minh họa cho phần Speaking (tên trùng với hình trong src/images)
 speaking.g1u1l1.pics = "happy,smile,clap hands".split(",");
+speaking.g1u1l2.pics = "excited,jump up high,sad,ball,balloon".split(",");
 speaking.g1u1l3.pics = "happy,sad,cry,angry".split(",");
 speaking.g1u1l4.pics = "happy,excited,sad,angry,tired".split(",");
 speaking.g1u1l5.pics = "happy,clap hands,excited,jump up high,sad,cry,angry,stomp feet,tired,go to sleep".split(",");
