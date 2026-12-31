@@ -96,4 +96,18 @@ They are my parents.
 I love my family.
 Thank you. Goodbye!`);
 speaking.g1u3l1.pics = "happy,smile,family,father,mother,parents".split(",");
+// Unit 3 – Lesson 2: bài nói dài hơn
+speaking.g1u3l2 = S("My Grandparents – Video", "Quay một video ngắn giới thiệu ông bà, đọc theo bài mẫu bên dưới. Con có thể cầm ảnh ông bà và chỉ vào khi nói. Cố gắng không nhìn tài liệu.", `
+Hello, everyone!
+My name is ______.
+This is my grandmother.
+She is old.
+This is my grandfather.
+He is old, too.
+I am young.
+We like jam.
+Yummy, yummy!
+I love my grandparents.
+Thank you. Goodbye!`);
+speaking.g1u3l2.pics = "grandmother,grandfather".split(",");
 export default speaking;
